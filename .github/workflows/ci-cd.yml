@@ -1,0 +1,26 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  lint-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install JSHint
+        run: npm install -g jshint
+
+      - name: Run JSHint on Backend and Sentiment files
+        run: |
+          jshint giftlink-backend/app.js giftlink-backend/models/db.js giftlink-backend/routes/giftRoutes.js giftlink-backend/routes/searchRoutes.js giftlink-backend/routes/authRoutes.js sentiment/index.js
